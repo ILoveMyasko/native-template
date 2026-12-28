@@ -51,8 +51,8 @@ public final class Native {
         NativeName annotation = method.getAnnotation(NativeName.class);
         String name = annotation == null ? method.getName() : annotation.value();
         FunctionDescriptor signature = signature(method);
-        var address = library.find(name).orElseThrow(() ->
-                new IllegalArgumentException("No native function found: " + name));
+        var address = library.find(name)
+                .orElseThrow(() -> new IllegalArgumentException("No native function found: " + name));
         return Linker.nativeLinker().downcallHandle(address, signature);
     }
 
